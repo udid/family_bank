@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8fc">
+  <title>בנק המשפחה</title>
+  <link rel="icon" href="static/art/bank.svg">
+  <link rel="preload" href="static/fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14.4v2.2"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q6 4.9 12 4.9T22 12Q18 19.1 12 19.1T2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="hidden-eye" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.1q7-1.4 12 6.9a20 20 0 0 1-2.75 3.7M6.1 6.9A20 20 0 0 0 2 12q5.6 9.5 14.7 6.1M10 10a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3.4 10a8.8 8.8 0 1 1 1.4 7M3 4.7v5.5h5.5M12 7.5V12l3.1 2"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8.5 15.5l2.3 2.3 4.8-4.8"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M4 7V6a2 2 0 0 1 2-2h12v3M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 15.5 3.5a2.8 2.8 0 0 1 4 0l1 1a2.8 2.8 0 0 1 0 4L9 20l-6 1ZM14 5l5 5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3.4q4 1.1 4 5.1"/></symbol>
+</svg>
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true"><use href="#{{ name }}"/></svg>
+{%- endmacro %}
+{% macro money(value) -%}
+<span class="money" dir="ltr"><span class="currency">₪</span><bdi>{{ "{:,.2f}".format(value / 100) if value % 100 else "{:,}".format(value // 100) }}</bdi></span>
+{%- endmacro %}
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="static/art/bank.svg" width="42" height="42" alt="">בנק המשפחה</div>
+    <button id="parents" class="nav-button">{{ icon("lock") }}כניסת הורים</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="total-label">
+    <img src="static/art/savings.svg" class="scene" alt="">
+    <div class="summary">
+      <div class="total-title">
+        <h1 id="total-label">סך החיסכון המשפחתי</h1>
+        <button class="circle" id="privacy" aria-label="הסתרת יתרות" title="הסתרת יתרות" aria-pressed="false">{{ icon("eye") }}</button>
+      </div>
+      <div id="total">{{ money(accounts | sum(attribute="balance")) }}</div>
+      <div class="count">{{ icon("users") }}<span>{{ accounts|length }} חשבונות</span></div>
+    </div>
+  </section>
+  <section aria-labelledby="accounts-title">
+    <div class="section-title">
+      <h2 id="accounts-title">חשבונות הילדים</h2>
+      <button class="history-button" id="all-history">{{ icon("history") }}היסטוריית פעולות</button>
+    </div>
+    <div class="panel">
+      <table aria-labelledby="accounts-title">
+        <thead><tr>
+          <th scope="col">שם החשבון</th>
+          <th scope="col" class="balance">יתרה נוכחית</th>
+          {% set saturday = accounts[0].next_saturday %}
+          <th scope="col" class="interest">
+            ריבית צפויה <span>בשבת <time id="table-forecast-date" dir="ltr" datetime="{{ saturday }}">{{ saturday[8:] }}.{{ saturday[5:7] }}</time></span>
+          </th>
+          <th scope="col" class="action"><span class="sr-only">פירוט החשבון</span></th>
+        </tr></thead>
+        <tbody>
+        {% for child in accounts %}
+          <tr data-id="{{ child.id }}" data-avatar="{{ child.avatar }}" data-balance="{{ child.balance }}"
+              data-next-saturday="{{ child.next_saturday }}" data-expected-interest="{{ child.expected_interest }}">
+            <th scope="row">
+              <div class="identity">
+                <button type="button" class="choose-avatar" aria-haspopup="dialog"
+                        aria-label="החלפת אווטאר של {{ child.name }}" title="החלפת אווטאר">
+                  <img class="avatar" data-avatar-for="{{ child.id }}" src="static/art/{{ child.avatar }}.svg" alt="" width="54" height="54">
+                  {{ icon("pencil") }}
+                </button>
+                <span>{{ child.name }}</span>
+              </div>
+            </th>
+            <td class="balance">{{ money(child.balance) }}</td>
+            <td class="interest">{{ money(child.expected_interest) }}</td>
+            <td class="action"><button aria-label="פירוט החשבון של {{ child.name }}"><span>פירוט</span>{{ icon("left") }}</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <noscript>יש להפעיל JavaScript בדפדפן כדי לצפות בפירוט ולבצע פעולות.</noscript>
+</main>
+<dialog id="activity" aria-labelledby="activity-title">
+  <div class="window">
+    <button class="circle dismiss" aria-label="סגירה">{{ icon("close") }}</button>
+    <div class="activity-heading">
+      <div class="big-icon">{{ icon("history") }}</div>
+      <img class="avatar" alt="" hidden>
+      <div>
+        <h2 id="activity-title">היסטוריית פעולות</h2>
+        <button id="edit-avatar" type="button" aria-haspopup="dialog" hidden>{{ icon("pencil") }}החלפת אווטאר</button>
+      </div>
+    </div>
+    <div id="account-summary" hidden>
+      <div id="current">יתרה נוכחית {{ money(0) }}</div>
+      <div id="forecast">
+        <div>
+          <strong>ריבית צפויה בשבת הקרובה</strong>
+          <small>{{ icon("calendar") }}<time id="forecast-date" dir="ltr"></time> · לפי היתרה עכשיו</small>
+        </div>
+        <span id="forecast-amount" aria-live="polite">{{ money(0) }}</span>
+      </div>
+    </div>
+    <div id="entries" aria-live="polite"></div>
+    <button class="secondary" id="more" hidden>פעולות קודמות</button>
+  </div>
+</dialog>
+<dialog id="avatar-picker" aria-labelledby="picker-title">
+  <div class="window">
+    <button class="circle dismiss" aria-label="ביטול">{{ icon("close") }}</button>
+    <div class="picker-heading">
+      <img id="avatar-preview" width="76" height="76" alt="">
+      <div>
+        <h2 id="picker-title">בחירת אווטאר</h2>
+        <p id="avatar-name" aria-live="polite"></p>
+      </div>
+    </div>
+    <form id="avatar-form">
+      <fieldset>
+        <legend class="sr-only">בחירת חיה</legend>
+        <div class="avatar-grid">
+          {% for key, name in avatars.items() %}
+          <label title="{{ name }}">
+            <input class="sr-only" type="radio" name="avatar" value="{{ key }}" aria-label="{{ name }}" required>
+            <span>
+              <img src="static/art/{{ key }}.svg" alt="" width="64" height="64" loading="lazy">
+              {{ icon("check") }}
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <p class="feedback" role="alert"></p>
+      <div class="picker-actions">
+        <button class="primary" type="submit">שמירת הבחירה</button>
+        <button class="secondary" type="button">ביטול</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+<dialog id="parent" aria-labelledby="parent-title">
+  <div class="window">
+    <button class="circle dismiss" aria-label="סגירה">{{ icon("close") }}</button>
+    <div class="big-icon">{{ icon("lock") }}</div>
+    <h2 id="parent-title">כניסת הורים</h2>
+    <form id="login">
+      <p class="intro">כדי לבצע פעולות בחשבונות, הזינו את סיסמת ההורים.</p>
+      <input type="text" name="username" value="הורים" autocomplete="username" hidden>
+      <label for="password">סיסמה</label>
+      <div class="password">
+        <input type="password" id="password" autocomplete="current-password" maxlength="128" required>
+        <button type="button" class="circle" id="show" aria-label="הצגת הסיסמה">{{ icon("eye") }}</button>
+      </div>
+      <div id="confirm-group" hidden>
+        <label for="confirm">אימות סיסמה</label>
+        <input type="password" id="confirm" autocomplete="new-password" maxlength="128">
+      </div>
+      <p class="feedback" role="alert"></p>
+      <button class="primary" type="submit">כניסה</button>
+    </form>
+    <div id="parent-tools" hidden>
+      <nav aria-label="מסכי הורים" class="parent-nav">
+        <button id="show-transfer" type="button" aria-controls="transfer" aria-pressed="true">{{ icon("wallet") }}פעולות</button>
+        <button id="show-settings" type="button" aria-controls="settings" aria-pressed="false">{{ icon("sliders") }}הגדרות</button>
+      </nav>
+    <form id="transfer" hidden>
+      <fieldset>
+        <legend class="sr-only">סוג פעולה</legend>
+        <div class="choices types">
+          <label><input type="radio" name="type" value="1" checked><span>{{ icon("plus") }}הפקדה</span></label>
+          <label><input type="radio" name="type" value="-1"><span>{{ icon("minus") }}משיכה</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="recipients" aria-labelledby="recipient-label">
+        <div class="recipient-heading">
+          <strong id="recipient-label">בחירת ילדים</strong>
+          <button id="select-all" type="button">בחירת כולם</button>
+        </div>
+        <div class="choices">
+          {% for child in accounts %}
+          <label>
+            <input type="checkbox" name="child" value="{{ child.id }}">
+            <span>
+              <img class="avatar" data-avatar-for="{{ child.id }}" src="static/art/{{ child.avatar }}.svg" alt="">
+              {{ child.name }}{{ icon("check") }}
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div id="available" hidden>יתרה נוכחית {{ money(0) }}</div>
+      <label for="amount" id="amount-label">סכום לכל ילד בשקלים</label>
+      <input inputmode="decimal" dir="ltr" id="amount" placeholder="0.00" maxlength="10" required autocomplete="off">
+      <div id="deposit-summary" aria-live="polite" aria-atomic="true" hidden>
+        <span id="deposit-parts"></span>
+        <strong>סה״כ <bdi id="deposit-total"></bdi></strong>
+      </div>
+      <label for="note"><span id="note-label">הערה להפקדה</span> <small>(לא חובה)</small></label>
+      <textarea id="note" rows="2" maxlength="100" autocomplete="off" aria-describedby="note-help"
+                placeholder="לדוגמה, דמי כיס"></textarea>
+      <div class="note-details">
+        <small id="note-help">ההערה גלויה לכולם בהיסטוריה.</small>
+        <small id="note-count" dir="ltr">0/100</small>
+      </div>
+      <p class="feedback" role="status" aria-live="polite"></p>
+      <button class="primary" type="submit">אישור הפקדה</button>
+    </form>
+    <form id="settings" hidden>
+      <h3>ריבית שבועית</h3>
+      <p class="intro">בשבת, <bdi id="next-date"></bdi> ב־00:00 (שעון ישראל)</p>
+      <div class="base-rate">
+        <div>
+          <label for="rate">ריבית כללית</label>
+          <small id="rate-help">0% עד 100%, עד שתי ספרות אחרי הנקודה</small>
+        </div>
+        <div class="rate-field">
+          <input id="rate" type="text" inputmode="decimal" dir="ltr"
+                 aria-describedby="rate-help" autocomplete="off" required>
+          <span aria-hidden="true">%</span>
+        </div>
+      </div>
+      <h4>ריבית לפי חשבון</h4>
+      <p class="intro" id="account-help">שדה ריק מחיל את הריבית הכללית. הזינו <bdi>0%</bdi> לעצירת הזיכוי.</p>
+      {% for child in accounts %}
+      <div class="account-rate">
+        <img class="avatar" data-avatar-for="{{ child.id }}" src="static/art/{{ child.avatar }}.svg" alt="">
+        <div class="rate-details">
+          <label for="rate-{{ child.id }}">{{ child.name }}</label>
+          <small id="credit-{{ child.id }}"></small>
+        </div>
+        <span class="inherited">כללית</span>
+        <button type="button" class="reset-rate" hidden
+                aria-label="חזרה לריבית הכללית עבור {{ child.name }}">חזרה לכללית</button>
+        <div class="rate-field">
+          <input id="rate-{{ child.id }}" type="text" inputmode="decimal" dir="ltr"
+                 data-child="{{ child.id }}" aria-label="ריבית שבועית באחוזים עבור {{ child.name }}"
+                 aria-describedby="account-help credit-{{ child.id }}" autocomplete="off">
+          <span aria-hidden="true">%</span>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="feedback" role="status" aria-live="polite"></p>
+      <button class="primary" type="submit">שמירת הגדרות</button>
+    </form>
+    <button type="button" class="exit">{{ icon("lock") }}נעילה ויציאה</button>
+    </div>
+  </div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

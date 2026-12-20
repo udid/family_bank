@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" fill="none">
+  <defs>
+    <linearGradient id="pig" x2=".18" y2="1">
+      <stop stop-color="#ffccd9"/><stop offset=".6" stop-color="#ffa7c3"/><stop offset="1" stop-color="#ff8db0"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".5" y2="1">
+      <stop stop-color="#fff188"/><stop offset="1" stop-color="#ffc039"/>
+    </linearGradient>
+    <linearGradient id="land" x2="1" y2=".1">
+      <stop stop-color="#bfb1f4"/><stop offset="1" stop-color="#bfb1f4" stop-opacity="0"/>
+    </linearGradient>
+    <g id="coin" stroke="#382744" stroke-width="2.8" stroke-linejoin="round">
+      <path d="M-31-5v9C-31 14 31 14 31 4v-9" fill="#ffad24"/>
+      <path d="M-22 1v6m7-5v6m33-7v7" stroke="#d97a21" stroke-width="2.3"/>
+      <path d="M-9 2v7m6-7v7" stroke="#ffe373" stroke-width="3"/>
+      <ellipse cy="-5" rx="31" ry="7.5" fill="#ffda51"/>
+      <path d="M-20-5Q-8-10 13-7" stroke="#fff599" stroke-linecap="round"/>
+    </g>
+    <path id="shine" d="M0-14C1-4 4-1 12 0 4 1 1 4 0 14-1 4-4 1-12 0-4-1-1-4 0-14Z"/>
+    <path id="cloud" d="M1 0Q2-13 18-12C21-36 57-38 64-17Q83-21 89-7Q103-9 107 0Z"/>
+  </defs>
+  <!-- Wisps of cloud and the curved horizon -->
+  <g fill="#fff" opacity=".72">
+    <use href="#cloud" transform="translate(25 90) scale(.82)"/>
+    <use href="#cloud" transform="translate(403 95) scale(1.16)"/>
+    <use href="#cloud" transform="translate(534 156) scale(.46)"/>
+  </g>
+  <path d="M0 117Q62 115 145 184T419 176Q501 140 612 250H0" fill="#c9bcfa" opacity=".64"/>
+  <path d="M0 183C149 102 296 216 430 202Q550 192 627 250H0Z" fill="url(#land)"/>
+  <path d="M0 219C110 187 312 186 425 218T620 250H0Z" fill="url(#land)"/>
+  <ellipse cx="258" cy="222" rx="189" ry="11" fill="#8f77da" opacity=".33"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M497 184C545 176 549 122 518 124C483 127 518 177 585 110C600 96 617 81 636 83" stroke="#9a82ea" stroke-width="2.25" stroke-dasharray="6 8"/>
+    <g fill="#fff">
+      <use href="#shine" transform="translate(55 125) scale(.65)"/>
+      <use href="#shine" transform="translate(199 53) scale(.66)"/>
+      <use href="#shine" transform="translate(461 125) scale(.72)"/>
+      <use href="#shine" transform="translate(515 47) scale(.54)"/>
+      <use href="#shine" transform="translate(350 23) scale(.57)"/>
+      <use href="#shine" transform="translate(396 163) scale(.54)"/>
+    </g>
+    <g fill="#ffdf52" stroke="#423058" stroke-width="2.3">
+      <use href="#shine" transform="translate(148 85) rotate(9) scale(1.08)"/>
+      <use href="#shine" transform="translate(392 60) rotate(-9) scale(1.12)"/>
+      <use href="#shine" transform="translate(493 157) rotate(-6) scale(.74)"/>
+    </g>
+    <g fill="#9475db">
+      <circle cx="390" cy="106" r="3.5"/><circle cx="99" cy="45" r="3.5"/>
+      <circle cx="174" cy="33" r="2.5"/><circle cx="560" cy="67" r="3"/>
+      <circle cx="79" cy="105" r="2.2"/><circle cx="479" cy="190" r="2.8"/>
+    </g>
+    <!-- Leaves behind the coins -->
+    <g stroke="#322944" stroke-width="2.8">
+      <path d="M84 209C74 182 52 143 68 136C92 125 99 191 95 209" fill="#8a76e3"/>
+      <path d="M94 215Q57 217 36 184C26 165 48 158 64 174Q83 189 94 215Z" fill="#72d2b8"/>
+      <path d="M52 181Q71 194 78 206M77 154Q87 179 88 194" stroke-width="2.2"/>
+      <path d="M394 213C373 195 374 174 388 174Q403 175 408 201Q411 138 439 140C466 143 435 190 421 202Q463 164 471 185Q477 212 406 217Z" fill="#7bdaba"/>
+      <path d="M413 209Q423 173 436 158M417 210Q438 194 454 192M398 203L391 189" stroke-width="2.2"/>
+    </g>
+    <!-- Curly tail, far feet and ear -->
+    <g stroke="#36263f" stroke-width="3.5">
+      <path d="M160 143C128 151 107 137 118 126C130 114 139 138 117 141Q100 144 100 125" stroke-width="9"/>
+      <path d="M161 143C128 151 107 137 118 126C130 114 139 138 117 141Q100 144 100 125" stroke="#ff98b8" stroke-width="3.6"/>
+      <path d="M192 182L204 209Q206 215 211 215H229Q235 215 235 206L240 184M293 183L302 211Q304 215 309 215H325Q330 215 330 208V172" fill="#ec719c"/>
+      <path d="M286 88Q318 61 341 64Q349 66 342 102" fill="#fa8fac"/>
+      <!-- Main pig silhouette -->
+      <path d="M168 186C147 173 139 145 149 120C161 86 200 69 251 69C303 69 339 85 355 117L363 157Q355 181 314 195L311 214Q310 222 302 222H282Q275 222 274 214L272 205Q244 210 208 203L205 215Q203 222 196 222H178Q171 222 170 214Z" fill="url(#pig)"/>
+      <path d="M153 146C164 196 260 209 317 180Q341 169 357 144L361 157Q353 180 312 193L309 214Q309 220 302 220H282Q277 220 276 214L274 202Q242 208 206 200L203 215Q202 220 196 220H178Q173 220 172 214L170 185Q154 173 153 146Z" stroke="none" fill="#ef749c" opacity=".6"/>
+      <path d="M212 85Q235 80 264 84" stroke-width="6.5"/>
+      <path d="M211 90Q236 86 265 89" stroke="#ffedee" stroke-width="2.6" opacity=".7"/>
+      <path d="M171 121Q180 104 198 97M166 134L167 131" stroke="#fff1ec" stroke-width="7" opacity=".95"/>
+      <!-- Ear -->
+      <path d="M274 97C273 78 287 61 313 56Q320 55 319 63C318 86 313 99 302 106" fill="#ffb0c6"/>
+      <path d="M286 98Q287 81 307 71Q306 89 299 98" stroke="none" fill="#ec739c"/>
+      <!-- Face -->
+      <ellipse cx="301" cy="148" rx="14" ry="8.5" fill="#f6789d" stroke="none"/>
+      <ellipse cx="318" cy="126" rx="6.3" ry="8.8" fill="#32233b" stroke="none"/>
+      <circle cx="320" cy="123" r="2.2" fill="white" stroke="none"/>
+      <path d="M307 160Q313 171 325 162" stroke-width="3.4"/>
+      <path d="M357 123C331 119 326 137 331 154C335 167 350 171 365 165L367 127Z" fill="#f789ab"/>
+      <ellipse cx="361" cy="145" rx="20.5" ry="22.5" fill="#ffb2c6" transform="rotate(-8 361 145)"/>
+      <path d="M354 141L355 149M368 140L369 148" stroke-width="5"/>
+    </g>
+    <!-- Floating shekel -->
+    <g transform="translate(241 39) rotate(-14)" stroke="#352742" stroke-width="3">
+      <circle cx="-4" cy="1" r="28.4" fill="#ed9029"/>
+      <circle r="28.4" fill="url(#gold)"/>
+      <circle r="21.9" stroke="#e39129" stroke-width="2.2"/>
+      <path d="M-23-9A25 25 0 0 1 1-25M-25-2L-25-1" stroke="#fffbbe" stroke-width="3.2"/>
+      <path d="M-11 9V-10H-4Q3-10 3-3V2M11-10V2Q11 10 4 10H-3V-2" stroke-width="3.6"/>
+    </g>
+    <path d="M193 18L203 27M181 34L196 39M285 14L279 24M300 31L286 35" stroke="#6c51bd" stroke-width="3.3"/>
+    <use href="#coin" x="113" y="209"/><use href="#coin" x="112" y="198"/>
+    <use href="#coin" x="116" y="187"/><use href="#coin" x="113" y="176"/>
+    <use href="#coin" transform="translate(151 217) scale(.92)"/>
+    <use href="#coin" transform="translate(374 214) scale(.94)"/>
+    <use href="#coin" transform="translate(378 203) scale(.94)"/>
+    <g stroke="#6b51b7" stroke-width="3">
+      <path d="M24 214L20 209M32 213L34 205M480 218L476 212M488 217L491 211"/>
+    </g>
+  </g>
+</svg>
